@@ -221,9 +221,25 @@ class EnglishLearningApp {
             return;
         }
 
+        // iOS/安卓兼容性：用户首次点击时解锁音频
+        this.unlockAudio();
+
         this.showView('learn-view');
         this.renderCurrentWord();
         this.updateLearnProgress();
+    }
+
+    unlockAudio() {
+        if (this.audioUnlocked) return;
+        if (!window.speechSynthesis) return;
+
+        // 播放一个无声的 utterance 来解锁浏览器的音频权限
+        const unlockUtterance = new SpeechSynthesisUtterance('');
+        unlockUtterance.volume = 0;
+        window.speechSynthesis.speak(unlockUtterance);
+        window.speechSynthesis.cancel();
+
+        this.audioUnlocked = true;
     }
 
     generateDailyWords(count, grade) {
@@ -290,9 +306,6 @@ class EnglishLearningApp {
                 <button class="phrase-speak" onclick="app.speakPhrase(${index})" title="朗读">🔊</button>
             </div>
         `).join('');
-
-        // 自动朗读单词
-        setTimeout(() => this.speakCurrentWord(), 600);
 
         // 更新按钮状态
         this.updateNavigationButtons();
@@ -453,25 +466,40 @@ class EnglishLearningApp {
             return;
         }
 
+        // iOS Safari 兼容性：需要先 resume 音频上下文
+        if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+        }
+
         // 取消之前的朗读
         window.speechSynthesis.cancel();
 
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.rate = rate || this.state.settings.speechRate;
-        utterance.pitch = 1.1; // 稍微高一点，更适合儿童
+        utterance.pitch = 1.1;
         utterance.lang = 'en-US';
+        utterance.volume = 1;
 
-        // 尝试选择更好的英文语音
-        const voices = window.speechSynthesis.getVoices();
-        const englishVoice = voices.find(v => v.lang.includes('en') && v.name.includes('Female'))
-            || voices.find(v => v.lang.includes('en'))
-            || voices[0];
+        // 获取语音列表（兼容异步加载）
+        const setVoice = () => {
+            const voices = window.speechSynthesis.getVoices();
+            const englishVoice = voices.find(v => v.lang && v.lang.includes('en'))
+                || voices.find(v => v.name && v.name.includes('English'))
+                || voices[0];
+            if (englishVoice) {
+                utterance.voice = englishVoice;
+            }
+        };
 
-        if (englishVoice) {
-            utterance.voice = englishVoice;
+        if (window.speechSynthesis.getVoices().length === 0) {
+            window.speechSynthesis.onvoiceschanged = setVoice;
         }
+        setVoice();
 
-        window.speechSynthesis.speak(utterance);
+        // 某些浏览器需要延迟一点才能播放
+        setTimeout(() => {
+            window.speechSynthesis.speak(utterance);
+        }, 50);
     }
 
     speakCurrentWord() {
