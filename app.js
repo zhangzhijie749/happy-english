@@ -279,10 +279,6 @@ class EnglishLearningApp {
         this.state.todayWords = this.generateDailyWords(dailyCount, grade);
         this.state.currentWordIndex = 0;
 
-        if (this.state.todayWords.length === 0) {
-            alert('太棒了！今天的单词都学完了，去复习一下吧！');
-            return;
-        }
 
         // iOS/安卓兼容性：用户首次点击时解锁音频
         this.unlockAudio();
