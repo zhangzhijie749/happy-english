@@ -914,13 +914,20 @@ const COMMON_WORDS = [
 function buildDatabase() {
     const db = {};
     for (const [gradeKey, wordList] of Object.entries(grades)) {
-        db[gradeKey] = wordList.map(([word, phonetic, meaning, emoji, category]) => ({
-            word,
-            phonetic,
-            meaning,
-            emoji,
-            phrases: makePhrases(word, meaning, category)
-        }));
+        db[gradeKey] = [];
+        for (const [word, phonetic, meaning, emoji, category] of wordList) {
+            try {
+                db[gradeKey].push({
+                    word,
+                    phonetic,
+                    meaning,
+                    emoji,
+                    phrases: makePhrases(word, meaning, category)
+                });
+            } catch (e) {
+                console.error('【buildDatabase】构建单词失败:', word, e.message);
+            }
+        }
     }
     return db;
 }
@@ -929,6 +936,10 @@ var WORD_DATABASE = buildDatabase();
 
 // 辅助函数：获取指定年级的单词列表
 function getWordsByGrade(grade) {
+    if (!WORD_DATABASE) {
+        console.error('WORD_DATABASE is undefined');
+        return [];
+    }
     const key = 'grade' + grade;
     const words = WORD_DATABASE[key] || [];
     // 添加公共词汇（随机选取部分）
