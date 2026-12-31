@@ -8,8 +8,8 @@ const urlsToCache = [
   '/',
   '/index.html',
   '/style.css',
-  '/app.js',
-  '/words.js',
+  '/app.js?v=3',
+  '/words.js?v=3',
   '/manifest.json'
 ];
 
