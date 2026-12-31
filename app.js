@@ -27,6 +27,70 @@ class EnglishLearningApp {
 
         // 初始化
         this.init();
+        this.checkSpeechSupport();
+    }
+
+    checkSpeechSupport() {
+        const hasSpeech = 'speechSynthesis' in window;
+        const hasVoices = hasSpeech && window.speechSynthesis.getVoices().length > 0;
+
+        if (!hasSpeech) {
+            console.warn('【语音检测】当前浏览器不支持语音朗读');
+            this.showSpeechTip('你的手机浏览器不支持语音朗读，建议用 Chrome 或 Safari 打开');
+        } else if (!hasVoices) {
+            console.warn('【语音检测】语音引擎未加载，尝试异步加载...');
+            // 华为等国产手机可能需要等待 voices 加载
+            window.speechSynthesis.onvoiceschanged = () => {
+                const voices = window.speechSynthesis.getVoices();
+                if (voices.length === 0) {
+                    this.showSpeechTip('手机语音引擎未安装，请按下方提示开启');
+                } else {
+                    this.hideSpeechTip();
+                }
+            };
+            // 3秒后如果还没加载出来，给出提示
+            setTimeout(() => {
+                if (window.speechSynthesis.getVoices().length === 0) {
+                    this.showSpeechTip('手机语音引擎未加载，请按下方提示开启朗读功能');
+                }
+            }, 3000);
+        }
+    }
+
+    showSpeechTip(msg) {
+        // 如果已存在提示则不重复创建
+        if (document.getElementById('speech-tip')) return;
+
+        const tip = document.createElement('div');
+        tip.id = 'speech-tip';
+        tip.innerHTML = `
+            <div style="
+                position:fixed; bottom:20px; left:20px; right:20px;
+                background:#fff3cd; border:2px solid #ffc107;
+                color:#856404; padding:16px; border-radius:12px;
+                font-size:15px; line-height:1.6; z-index:10000;
+                box-shadow:0 4px 12px rgba(0,0,0,0.15);
+            ">
+                <div style="font-weight:700; margin-bottom:6px;">⚠️ ${msg}</div>
+                <div style="font-size:13px; color:#664d03;">
+                    华为手机解决方法：<br>
+                    1️⃣ 下载安装 "Google 文字转语音引擎"<br>
+                    2️⃣ 设置 → 智慧助手 → 智慧语音 → 打开语音唤醒<br>
+                    3️⃣ 或用 Chrome 浏览器重新打开本页面
+                </div>
+                <button onclick="this.parentElement.parentElement.remove()" style="
+                    margin-top:10px; padding:8px 16px; background:#ffc107;
+                    border:none; border-radius:8px; font-weight:600; cursor:pointer;
+                ">我知道了</button>
+            </div>
+        `;
+        document.body.appendChild(tip);
+    }
+
+    hideSpeechTip() {
+        const tip = document.getElementById('speech-tip');
+        if (tip) tip.remove();
+    }
     }
 
     // ===== 存储管理 =====
@@ -463,6 +527,7 @@ class EnglishLearningApp {
     speak(text, rate = null) {
         if (!window.speechSynthesis) {
             console.warn('Speech synthesis not supported');
+            this.showVisualSpeech(text);
             return;
         }
 
@@ -481,25 +546,73 @@ class EnglishLearningApp {
         utterance.volume = 1;
 
         // 获取语音列表（兼容异步加载）
+        let voices = window.speechSynthesis.getVoices();
+
+        // 如果voices为空，尝试用中文语音引擎兜底（华为手机常见）
         const setVoice = () => {
-            const voices = window.speechSynthesis.getVoices();
-            const englishVoice = voices.find(v => v.lang && v.lang.includes('en'))
+            voices = window.speechSynthesis.getVoices();
+            let selectedVoice = voices.find(v => v.lang && v.lang.includes('en'))
                 || voices.find(v => v.name && v.name.includes('English'))
+                || voices.find(v => v.lang && v.lang.includes('zh')) // 华为手机可能只有中文引擎
                 || voices[0];
-            if (englishVoice) {
-                utterance.voice = englishVoice;
+            if (selectedVoice) {
+                utterance.voice = selectedVoice;
             }
         };
 
-        if (window.speechSynthesis.getVoices().length === 0) {
+        if (voices.length === 0) {
             window.speechSynthesis.onvoiceschanged = setVoice;
+            // 华为手机兼容：延迟执行，等待引擎加载
+            setTimeout(() => {
+                voices = window.speechSynthesis.getVoices();
+                if (voices.length > 0) setVoice();
+            }, 200);
+        } else {
+            setVoice();
         }
-        setVoice();
 
-        // 某些浏览器需要延迟一点才能播放
-        setTimeout(() => {
-            window.speechSynthesis.speak(utterance);
-        }, 50);
+        // 播放，同时准备视觉反馈
+        const play = () => {
+            try {
+                window.speechSynthesis.speak(utterance);
+                // 如果500ms后没有播放事件触发，可能是失败了
+                setTimeout(() => {
+                    if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+                        console.warn('语音播放可能未启动，显示视觉反馈');
+                        this.showVisualSpeech(text);
+                    }
+                }, 500);
+            } catch (e) {
+                console.warn('语音播放失败:', e);
+                this.showVisualSpeech(text);
+            }
+        };
+
+        setTimeout(play, 50);
+    }
+
+    // 视觉朗读反馈（语音引擎不可用时的大字展示）
+    showVisualSpeech(text) {
+        // 移除旧的
+        const old = document.getElementById('visual-speech');
+        if (old) old.remove();
+
+        const el = document.createElement('div');
+        el.id = 'visual-speech';
+        el.innerHTML = `
+            <div style="
+                position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+                background:rgba(78,205,196,0.95); color:#fff;
+                padding:24px 36px; border-radius:20px; font-size:28px;
+                font-weight:800; z-index:99999; text-align:center;
+                box-shadow:0 10px 40px rgba(0,0,0,0.3);
+                animation:popIn 0.3s ease;
+            ">
+                🔊 ${text}
+            </div>
+        `;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1500);
     }
 
     speakCurrentWord() {
