@@ -20,9 +20,7 @@ self.addEventListener('install', (event) => {
       .then((cache) => {
         return cache.addAll(urlsToCache);
       })
-      .catch((err) => {
-        console.warn('Cache failed:', err);
-      })
+      .catch(() => {})
   );
   self.skipWaiting();
 });

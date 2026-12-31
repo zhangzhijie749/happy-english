@@ -1,5 +1,3 @@
-const fs = require('fs');
-
 // 辅助：为单词生成5句常用短语
 function makePhrases(word, meaning, category) {
     const templates = {
@@ -599,7 +597,6 @@ var WORD_DATABASE = buildDatabase();
 // 辅助函数：获取指定年级的单词列表
 function getWordsByGrade(grade) {
     if (!WORD_DATABASE) {
-        console.error('WORD_DATABASE not ready');
         return [];
     }
     const key = 'grade' + grade;

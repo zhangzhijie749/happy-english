@@ -35,10 +35,8 @@ class EnglishLearningApp {
         const hasVoices = hasSpeech && window.speechSynthesis.getVoices().length > 0;
 
         if (!hasSpeech) {
-            console.warn('【语音检测】当前浏览器不支持语音朗读');
             this.showSpeechTip('你的手机浏览器不支持语音朗读，建议用 Chrome 或 Safari 打开');
         } else if (!hasVoices) {
-            console.warn('【语音检测】语音引擎未加载，尝试异步加载...');
             // 华为等国产手机可能需要等待 voices 加载
             window.speechSynthesis.onvoiceschanged = () => {
                 const voices = window.speechSynthesis.getVoices();
@@ -100,7 +98,7 @@ class EnglishLearningApp {
                 return { ...this.defaultSettings, ...JSON.parse(saved) };
             }
         } catch (e) {
-            console.warn('Failed to load settings:', e);
+            // ignore
         }
         return { ...this.defaultSettings };
     }
@@ -109,7 +107,7 @@ class EnglishLearningApp {
         try {
             localStorage.setItem('yle_settings', JSON.stringify(this.state.settings));
         } catch (e) {
-            console.warn('Failed to save settings:', e);
+            // ignore
         }
     }
 
@@ -126,7 +124,7 @@ class EnglishLearningApp {
         try {
             localStorage.setItem('yle_learned_words', JSON.stringify(this.state.learnedWords));
         } catch (e) {
-            console.warn('Failed to save learned words:', e);
+            // ignore
         }
     }
 
@@ -143,7 +141,7 @@ class EnglishLearningApp {
         try {
             localStorage.setItem('yle_review_words', JSON.stringify(this.state.reviewWords));
         } catch (e) {
-            console.warn('Failed to save review words:', e);
+            // ignore
         }
     }
 
@@ -279,6 +277,10 @@ class EnglishLearningApp {
         this.state.todayWords = this.generateDailyWords(dailyCount, grade);
         this.state.currentWordIndex = 0;
 
+        if (this.state.todayWords.length === 0) {
+            alert('太棒了！今天的单词都学完了，去复习一下吧！');
+            return;
+        }
 
         // iOS/安卓兼容性：用户首次点击时解锁音频
         this.unlockAudio();
@@ -520,10 +522,7 @@ class EnglishLearningApp {
 
     // ===== 语音功能 =====
     speak(text, rate = null) {
-        console.log('[语音] 尝试播放:', text);
-
         if (!window.speechSynthesis) {
-            console.warn('[语音] 浏览器不支持 speechSynthesis');
             this.showVisualSpeech(text);
             return;
         }
@@ -541,26 +540,18 @@ class EnglishLearningApp {
 
         // 选择英文语音
         const voices = window.speechSynthesis.getVoices();
-        console.log('[语音] 可用语音数量:', voices.length);
-        console.log('[语音] 语音列表:', voices.map(v => v.name + '(' + v.lang + ')').join(', '));
-
         const englishVoice = voices.find(v => v.lang && v.lang.includes('en'))
             || voices.find(v => v.name && v.name.includes('English'))
             || voices[0];
 
         if (englishVoice) {
-            console.log('[语音] 使用语音:', englishVoice.name);
             utterance.voice = englishVoice;
-        } else {
-            console.warn('[语音] 没有找到合适的语音');
         }
 
         // 直接播放
         try {
             window.speechSynthesis.speak(utterance);
-            console.log('[语音] speak() 调用成功');
         } catch (e) {
-            console.warn('[语音] speak() 调用失败:', e);
             this.showVisualSpeech(text);
         }
     }
@@ -699,13 +690,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 注册 Service Worker（支持离线使用）
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js')
-            .then((registration) => {
-                console.log('SW registered:', registration.scope);
-            })
-            .catch((error) => {
-                console.warn('SW registration failed:', error);
-            });
+        navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 });
 

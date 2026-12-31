@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5938fb00-0a26-4093-b8af-e885dfcd9239" name="更改" comment="44">
+      <change beforePath="$PROJECT_DIR$/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/app.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "zhangzhijie749"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/zhangzhijie749/happy-english.git",
+    "accountId": "f9277523-6693-467c-9116-0e56492c56b8"
+  }
+}]]></component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.000000000000001" />
+      <entry key="S10" value="1.0000000333300796" />
+      <entry key="S30" value="1.00321882761464" />
+      <entry key="S60" value="1.057525605695904" />
+      <entry key="M2" value="1.266400810941582" />
+      <entry key="M5" value="1.803341203819424" />
+      <entry key="M10" value="2.240463283485382" />
+      <entry key="M15" value="2.4473470574129466" />
+      <entry key="M30" value="2.6986969153572167" />
+      <entry key="H1" value="2.8855524483442276" />
+      <entry key="H2" value="3.1871625049541334" />
+      <entry key="H4" value="3.682892813090289" />
+      <entry key="D1" value="5.162357290589033" />
+      <entry key="W1" value="5.8530100206686635" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.8010698775896221" />
+      <entry key="MS500" value="0.9566081580918743" />
+      <entry key="S2" value="0.9889709163809315" />
+      <entry key="S5" value="0.9955736831881957" />
+      <entry key="S10" value="0.9977844203870379" />
+      <entry key="S30" value="1.002477587689791" />
+      <entry key="S60" value="1.0571366252819163" />
+      <entry key="M2" value="1.2661695747319328" />
+      <entry key="M5" value="1.8032073458511682" />
+      <entry key="M10" value="2.2403785334718145" />
+      <entry key="M15" value="2.4472848216555643" />
+      <entry key="M30" value="2.698662173560804" />
+      <entry key="H1" value="2.8855322747441634" />
+      <entry key="H2" value="3.1871471496087365" />
+      <entry key="H4" value="3.682879458318478" />
+      <entry key="D1" value="5.162350646597637" />
+      <entry key="W1" value="5.853008691172723" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 5,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3OBeMhXC4e9DjWb0VKpmLh6ZC5t" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/ideaFile/yingyu",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.24374.151" />
+        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.24374.151" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="5938fb00-0a26-4093-b8af-e885dfcd9239" name="更改" comment="" />
+      <created>1798621342584</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1798621342584</updated>
+    </task>
+    <task id="LOCAL-00001" summary="11">
+      <option name="closed" value="true" />
+      <created>1798695666687</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1798695666687</updated>
+    </task>
+    <task id="LOCAL-00002" summary="11">
+      <option name="closed" value="true" />
+      <created>1798697842639</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1798697842639</updated>
+    </task>
+    <task id="LOCAL-00003" summary="11">
+      <option name="closed" value="true" />
+      <created>1798700920174</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1798700920174</updated>
+    </task>
+    <task id="LOCAL-00004" summary="11">
+      <option name="closed" value="true" />
+      <created>1798701961461</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1798701961461</updated>
+    </task>
+    <task id="LOCAL-00005" summary="11">
+      <option name="closed" value="true" />
+      <created>1798705029638</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1798705029638</updated>
+    </task>
+    <task id="LOCAL-00006" summary="11">
+      <option name="closed" value="true" />
+      <created>1798707689579</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1798707689580</updated>
+    </task>
+    <task id="LOCAL-00007" summary="11">
+      <option name="closed" value="true" />
+      <created>1798709511705</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1798709511706</updated>
+    </task>
+    <task id="LOCAL-00008" summary="11">
+      <option name="closed" value="true" />
+      <created>1798710571606</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1798710571606</updated>
+    </task>
+    <task id="LOCAL-00009" summary="11">
+      <option name="closed" value="true" />
+      <created>1798711345495</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1798711345495</updated>
+    </task>
+    <task id="LOCAL-00010" summary="22">
+      <option name="closed" value="true" />
+      <created>1798711825269</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1798711825269</updated>
+    </task>
+    <task id="LOCAL-00011" summary="33">
+      <option name="closed" value="true" />
+      <created>1798712194760</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1798712194760</updated>
+    </task>
+    <task id="LOCAL-00012" summary="44">
+      <option name="closed" value="true" />
+      <created>1798712443181</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1798712443181</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="11" />
+    <MESSAGE value="22" />
+    <MESSAGE value="33" />
+    <MESSAGE value="44" />
+    <option name="LAST_COMMIT_MESSAGE" value="44" />
+  </component>
+</project>
