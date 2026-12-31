@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4ECDC4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="快乐英语">
+    <title>快乐英语 - 小学生单词学习</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect fill='%234ECDC4' width='180' height='180' rx='36'/%3E%3Ctext x='90' y='125' font-size='90' text-anchor='middle'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 启动画面 -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="mascot">🦁</div>
+            <h1>快乐英语</h1>
+            <p>每天学一点，快乐多一点</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主应用容器 -->
+    <div id="app" class="app hidden">
+        <!-- 顶部导航 -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">快乐英语</span>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">🔥</span>
+                        <span class="stat-value" id="streak-days">0</span>
+                        <span class="stat-label">天</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-value" id="total-words">0</span>
+                        <span class="stat-label">词</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 主页视图 -->
+            <div id="home-view" class="view active">
+                <div class="welcome-card">
+                    <div class="welcome-mascot">🌟</div>
+                    <h2 id="welcome-text">你好，小朋友！</h2>
+                    <p>今天也要加油学习哦！</p>
+                </div>
+
+                <div class="daily-progress">
+                    <h3>今日学习进度</h3>
+                    <div class="progress-ring-container">
+                        <svg class="progress-ring" viewBox="0 0 120 120">
+                            <circle class="progress-ring-bg" cx="60" cy="60" r="54"/>
+                            <circle class="progress-ring-fill" id="progress-circle" cx="60" cy="60" r="54"/>
+                        </svg>
+                        <div class="progress-text">
+                            <span id="progress-current">0</span>/<span id="progress-total">10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-large" onclick="app.startLearning()">
+                        <span class="btn-icon">🚀</span>
+                        <span>开始学习</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="app.showReview()">
+                        <span class="btn-icon">📝</span>
+                        <span>复习单词</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="app.showSettings()">
+                        <span class="btn-icon">⚙️</span>
+                        <span>设置</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 学习视图 -->
+            <div id="learn-view" class="view">
+                <div class="learn-header">
+                    <button class="btn-icon-only" onclick="app.goHome()">←</button>
+                    <div class="learn-progress">
+                        <div class="learn-progress-bar">
+                            <div class="learn-progress-fill" id="learn-progress-fill"></div>
+                        </div>
+                        <span id="learn-progress-text">1/10</span>
+                    </div>
+                </div>
+
+                <div class="word-card-container">
+                    <div class="word-card" id="word-card">
+                        <div class="word-image" id="word-image">🍎</div>
+                        <div class="word-text" id="word-text">apple</div>
+                        <div class="word-phonetic" id="word-phonetic">/ˈæp.əl/</div>
+                        <div class="word-meaning" id="word-meaning">苹果</div>
+                        <button class="btn-speak" onclick="app.speakCurrentWord()">
+                            <span class="speak-icon">🔊</span>
+                            <span>朗读</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="phrases-section">
+                    <h3>常用短语</h3>
+                    <div class="phrases-list" id="phrases-list">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+
+                <div class="learn-actions">
+                    <button class="btn btn-outline" onclick="app.prevWord()">上一个</button>
+                    <button class="btn btn-primary" id="btn-next" onclick="app.nextWord()">下一个</button>
+                </div>
+            </div>
+
+            <!-- 复习视图 -->
+            <div id="review-view" class="view">
+                <div class="learn-header">
+                    <button class="btn-icon-only" onclick="app.goHome()">←</button>
+                    <h2>复习单词</h2>
+                </div>
+                <div class="review-list" id="review-list">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+
+            <!-- 设置视图 -->
+            <div id="settings-view" class="view">
+                <div class="learn-header">
+                    <button class="btn-icon-only" onclick="app.goHome()">←</button>
+                    <h2>设置</h2>
+                </div>
+                <div class="settings-content">
+                    <div class="setting-item">
+                        <label>每日单词数量</label>
+                        <div class="setting-options">
+                            <button class="option-btn" data-value="10" onclick="app.setDailyCount(10)">10个</button>
+                            <button class="option-btn" data-value="15" onclick="app.setDailyCount(15)">15个</button>
+                            <button class="option-btn" data-value="20" onclick="app.setDailyCount(20)">20个</button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>朗读速度</label>
+                        <div class="setting-options">
+                            <button class="option-btn" data-speed="0.7" onclick="app.setSpeechRate(0.7)">慢速</button>
+                            <button class="option-btn" data-speed="1" onclick="app.setSpeechRate(1)">正常</button>
+                            <button class="option-btn" data-speed="1.3" onclick="app.setSpeechRate(1.3)">快速</button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>当前年级</label>
+                        <div class="setting-options">
+                            <button class="option-btn" data-grade="1" onclick="app.setGrade(1)">一年级</button>
+                            <button class="option-btn" data-grade="2" onclick="app.setGrade(2)">二年级</button>
+                            <button class="option-btn" data-grade="3" onclick="app.setGrade(3)">三年级</button>
+                        </div>
+                        <div class="setting-options" style="margin-top: 8px;">
+                            <button class="option-btn" data-grade="4" onclick="app.setGrade(4)">四年级</button>
+                            <button class="option-btn" data-grade="5" onclick="app.setGrade(5)">五年级</button>
+                            <button class="option-btn" data-grade="6" onclick="app.setGrade(6)">六年级</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" onclick="app.resetProgress()" style="margin-top: 24px;">
+                        重置学习进度
+                    </button>
+                </div>
+            </div>
+
+            <!-- 完成视图 -->
+            <div id="complete-view" class="view">
+                <div class="complete-content">
+                    <div class="complete-emoji">🎉</div>
+                    <h2>太棒了！</h2>
+                    <p>今天你已经完成了所有单词学习</p>
+                    <div class="complete-stats">
+                        <div class="complete-stat">
+                            <span class="complete-stat-value" id="complete-count">0</span>
+                            <span class="complete-stat-label">学习单词</span>
+                        </div>
+                        <div class="complete-stat">
+                            <span class="complete-stat-value" id="complete-phrases">0</span>
+                            <span class="complete-stat-label">常用短语</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="app.goHome()">
+                        返回首页
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="words.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
