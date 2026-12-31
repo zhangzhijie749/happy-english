@@ -530,11 +530,6 @@ class EnglishLearningApp {
             return;
         }
 
-        // iOS Safari 兼容性：需要先 resume 音频上下文
-        if (window.speechSynthesis.paused) {
-            window.speechSynthesis.resume();
-        }
-
         // 取消之前的朗读
         window.speechSynthesis.cancel();
 
@@ -542,52 +537,23 @@ class EnglishLearningApp {
         utterance.rate = rate || this.state.settings.speechRate;
         utterance.pitch = 1.1;
         utterance.lang = 'en-US';
-        utterance.volume = 1;
 
-        // 获取语音列表（兼容异步加载）
-        let voices = window.speechSynthesis.getVoices();
-
-        // 如果voices为空，尝试用中文语音引擎兜底（华为手机常见）
-        const setVoice = () => {
-            voices = window.speechSynthesis.getVoices();
-            let selectedVoice = voices.find(v => v.lang && v.lang.includes('en'))
-                || voices.find(v => v.name && v.name.includes('English'))
-                || voices.find(v => v.lang && v.lang.includes('zh')) // 华为手机可能只有中文引擎
-                || voices[0];
-            if (selectedVoice) {
-                utterance.voice = selectedVoice;
-            }
-        };
-
-        if (voices.length === 0) {
-            window.speechSynthesis.onvoiceschanged = setVoice;
-            // 华为手机兼容：延迟执行，等待引擎加载
-            setTimeout(() => {
-                voices = window.speechSynthesis.getVoices();
-                if (voices.length > 0) setVoice();
-            }, 200);
-        } else {
-            setVoice();
+        // 选择英文语音（同步调用，确保在用户交互的上下文中）
+        const voices = window.speechSynthesis.getVoices();
+        const englishVoice = voices.find(v => v.lang && v.lang.includes('en'))
+            || voices.find(v => v.name && v.name.includes('English'))
+            || voices[0];
+        if (englishVoice) {
+            utterance.voice = englishVoice;
         }
 
-        // 播放，同时准备视觉反馈
-        const play = () => {
-            try {
-                window.speechSynthesis.speak(utterance);
-                // 如果500ms后没有播放事件触发，可能是失败了
-                setTimeout(() => {
-                    if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
-                        console.warn('语音播放可能未启动，显示视觉反馈');
-                        this.showVisualSpeech(text);
-                    }
-                }, 500);
-            } catch (e) {
-                console.warn('语音播放失败:', e);
-                this.showVisualSpeech(text);
-            }
-        };
-
-        setTimeout(play, 50);
+        // 直接播放（必须在用户点击的同步代码中执行，否则 Chrome 会阻止）
+        try {
+            window.speechSynthesis.speak(utterance);
+        } catch (e) {
+            console.warn('语音播放失败:', e);
+            this.showVisualSpeech(text);
+        }
     }
 
     // 视觉朗读反馈（语音引擎不可用时的大字展示）
