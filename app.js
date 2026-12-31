@@ -524,8 +524,10 @@ class EnglishLearningApp {
 
     // ===== 语音功能 =====
     speak(text, rate = null) {
+        console.log('[语音] 尝试播放:', text);
+
         if (!window.speechSynthesis) {
-            console.warn('Speech synthesis not supported');
+            console.warn('[语音] 浏览器不支持 speechSynthesis');
             this.showVisualSpeech(text);
             return;
         }
@@ -538,20 +540,28 @@ class EnglishLearningApp {
         utterance.pitch = 1.1;
         utterance.lang = 'en-US';
 
-        // 选择英文语音（同步调用，确保在用户交互的上下文中）
+        // 选择英文语音
         const voices = window.speechSynthesis.getVoices();
+        console.log('[语音] 可用语音数量:', voices.length);
+        console.log('[语音] 语音列表:', voices.map(v => v.name + '(' + v.lang + ')').join(', '));
+
         const englishVoice = voices.find(v => v.lang && v.lang.includes('en'))
             || voices.find(v => v.name && v.name.includes('English'))
             || voices[0];
+
         if (englishVoice) {
+            console.log('[语音] 使用语音:', englishVoice.name);
             utterance.voice = englishVoice;
+        } else {
+            console.warn('[语音] 没有找到合适的语音');
         }
 
-        // 直接播放（必须在用户点击的同步代码中执行，否则 Chrome 会阻止）
+        // 直接播放
         try {
             window.speechSynthesis.speak(utterance);
+            console.log('[语音] speak() 调用成功');
         } catch (e) {
-            console.warn('语音播放失败:', e);
+            console.warn('[语音] speak() 调用失败:', e);
             this.showVisualSpeech(text);
         }
     }

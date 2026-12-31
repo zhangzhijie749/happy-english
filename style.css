@@ -21,7 +21,7 @@
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
     --radius: 16px;
     --radius-sm: 12px;
-    --font-main: 'Nunito', 'Comic Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 html {
