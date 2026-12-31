@@ -925,7 +925,7 @@ function buildDatabase() {
     return db;
 }
 
-const WORD_DATABASE = buildDatabase();
+var WORD_DATABASE = buildDatabase();
 
 // 辅助函数：获取指定年级的单词列表
 function getWordsByGrade(grade) {

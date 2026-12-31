@@ -3,7 +3,7 @@
  * 支持离线使用
  */
 
-const CACHE_NAME = 'happy-english-v1';
+const CACHE_NAME = 'happy-english-v2';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -63,8 +63,9 @@ self.addEventListener('fetch', (event) => {
           .catch(() => {
             // 离线且没有缓存时的回退
             if (event.request.mode === 'navigate') {
-              return caches.match('/index.html');
+              return caches.match('/index.html').then(r => r || new Response('Offline', { status: 503 }));
             }
+            return new Response('Not found', { status: 404 });
           });
       })
   );
