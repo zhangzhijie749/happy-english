@@ -91,7 +91,6 @@ class EnglishLearningApp {
         const tip = document.getElementById('speech-tip');
         if (tip) tip.remove();
     }
-    }
 
     // ===== 存储管理 =====
     loadSettings() {
