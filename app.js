@@ -532,7 +532,10 @@ class EnglishLearningApp {
             return;
         }
 
-        // 取消之前的朗读
+        // 唤醒并清理语音引擎（Chrome 长时间不用会进入假死状态）
+        if (window.speechSynthesis.paused || window.speechSynthesis.pending) {
+            window.speechSynthesis.resume();
+        }
         window.speechSynthesis.cancel();
 
         const utterance = new SpeechSynthesisUtterance(text);
